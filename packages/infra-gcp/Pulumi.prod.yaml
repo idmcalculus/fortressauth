@@ -7,8 +7,8 @@ config:
   # Hostnames mapped to the service, each with a Google-managed certificate.
   # fortressauth.com is verified in Search Console. Add gcp-api first; add
   # api.fortressauth.com when DNS moves over.
-  # fortressauth-gcp:appDomains:
-  #   - gcp-api.fortressauth.com
+  fortressauth-gcp:appDomains:
+    - api.fortressauth.com
 
   # How many X-Forwarded-For entries Google adds in front of the server.
   # Check it after the first deploy (deploy/cloudrun/README.md, step 6).
