@@ -5,13 +5,14 @@ config:
   gcp:project: fortressauth-502419
   gcp:region: europe-west1
   # Hostnames mapped to the service, each with a Google-managed certificate.
-  # fortressauth.com is verified in Search Console. Add gcp-api first; add
-  # api.fortressauth.com when DNS moves over.
+  # fortressauth.com is verified in Search Console. The api CNAME at Namecheap
+  # points at ghs.googlehosted.com.
   fortressauth-gcp:appDomains:
     - api.fortressauth.com
 
   # How many X-Forwarded-For entries Google adds in front of the server.
-  # Check it after the first deploy (deploy/cloudrun/README.md, step 6).
+  # Checked on 10 Dec 2026 through both run.app and api.fortressauth.com:
+  # with 1, login_attempts records the caller's own address.
   fortressauth-gcp:trustedProxyHopCount: "1"
   # Plain env vars for the server. The stack itself sets NODE_ENV, HOST,
   # TRUSTED_PROXY_HOP_COUNT, the cookie Secure flags and METRICS_ENABLED,

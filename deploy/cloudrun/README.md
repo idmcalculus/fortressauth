@@ -113,6 +113,10 @@ gh variable set CLOUDRUN_DEPLOY_ENABLED --body true
 
 ## 6. Try it on a spare hostname
 
+If nothing else serves `api.fortressauth.com`, skip the spare hostname: put
+`api.fortressauth.com` in `appDomains` and point the `api` CNAME at
+`ghs.googlehosted.com.` instead.
+
 1. Add `gcp-api.fortressauth.com` to `appDomains` and run `pulumi up`.
 2. `pulumi stack output dnsRecords` shows a CNAME. At Namecheap, add
    `gcp-api` → `ghs.googlehosted.com.`.
